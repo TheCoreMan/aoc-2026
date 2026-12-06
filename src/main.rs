@@ -1,7 +1,9 @@
+mod day_input;
+use crate::day_input::{InputType, get_input};
 use std::collections::HashMap;
 
 fn main() {
-    // day_1(SortDirection::LeastCommon);
+    day_1(SortDirection::LeastCommon);
     day_2();
 }
 
@@ -39,30 +41,6 @@ fn day_1(sort_direction: SortDirection) {
         .take(3)
         .fold(1, |acc, elem| acc * elem.0);
     println!("result: {}", top_3_product);
-}
-
-#[derive(Debug)]
-enum InputType {
-    Real,
-    Example,
-}
-
-fn get_input(stage: &str, input_type: InputType) -> String {
-    let filename = format!("{}.{:?}.txt", stage, input_type);
-    let input_file_buf = std::path::Path::new("inputs").join(filename);
-    let input_file_path = input_file_buf.as_path();
-    let raw_input = match std::fs::read_to_string(input_file_path) {
-        Err(err) => {
-            eprintln!(
-                "Couldn't read input file {:?}. Err: {}",
-                input_file_path, err
-            );
-            std::process::exit(1);
-        }
-        Ok(content) => content,
-    };
-    let trimmed = raw_input.trim_end();
-    trimmed.to_string()
 }
 
 fn day_2() {
