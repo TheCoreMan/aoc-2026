@@ -8,6 +8,7 @@ fn main() {
 }
 
 enum SortDirection {
+    #[allow(dead_code)]
     MostCommon,
     LeastCommon,
 }
@@ -52,7 +53,7 @@ fn day_2() {
 
 fn day_2_impl(program: &str) -> usize {
     let mut head = 'r';
-    let total_walked = program
+    program
         .chars()
         .map(|c| {
             let (first, second, distance) = get_distance(head, c);
@@ -66,8 +67,7 @@ fn day_2_impl(program: &str) -> usize {
             head = c;
             distance
         })
-        .sum();
-    total_walked
+        .sum()
 }
 
 fn get_distance(head: char, c: char) -> (usize, usize, usize) {

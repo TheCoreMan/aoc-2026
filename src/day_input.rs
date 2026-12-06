@@ -1,6 +1,7 @@
 #[derive(Debug)]
 pub(crate) enum InputType {
     Real,
+    #[allow(dead_code)]
     Example,
 }
 
